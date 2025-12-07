@@ -1,0 +1,13 @@
+img{
+    width: 300px;
+}
+.container{
+    padding: 20px;
+}
+.row{
+    justify-content: center;
+}
+p{
+    text-align: justify;
+    color: green;
+}

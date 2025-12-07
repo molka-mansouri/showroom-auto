@@ -1,0 +1,28 @@
+<div class="container-fluid header">
+    <div class="input-group input-group-lg">
+  <span class="input-group-text" >Brand</span>
+  <input (input)="selectAutoList(brand.value)" type="text" placeholder="e.g. Audi" 
+   class="form-control" aria-label="Sizing example input" 
+   aria-describedby="inputGroup-sizing-lg" #brand>
+  <button (click)="selectAutoList(brand.value)" class="btn btn-success">Search</button>
+</div>
+
+</div>
+<div class="container auto-container">
+  @for (auto of selectedAutos; track auto.id; let indice=$index) {
+     <div class="card" style="width: 18rem;">
+ <img [src]="'assets/' + auto.photo" class="card-img-top" alt="...">
+  <div class="card-body">
+    <h5 class="card-title">{{indice+1}}- {{auto.brand}} - {{auto.model}}</h5>
+    <p class="card-text">Power : {{auto.power}}</p>
+    <p class="card-text">Price : {{ auto.price | currency:'TND' }}
+</p>
+    <p class="card-text">Only {{auto.availability}} units available</p>
+    <a href="#" class="btn btn-primary" (click)="ShowDetails(auto)">More details</a>    
+  </div>
+</div>
+  }
+  @empty {
+    <p>No cars found!</p>
+  }
+</div>

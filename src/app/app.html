@@ -1,0 +1,25 @@
+<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+<!-- * * * * * * * * * * * The content below * * * * * * * * * * * -->
+<!-- * * * * * * * * * * is only a placeholder * * * * * * * * * * -->
+<!-- * * * * * * * * * * and can be replaced.  * * * * * * * * * * -->
+<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+<!-- * * * * * * * * * Delete the template below * * * * * * * * * -->
+<!-- * * * * * * * to get started with your project! * * * * * * * -->
+<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+
+<app-head-bar />
+<app-search-bar [autos]="autoList" (onSelectAuto)="selectAuto($event)"></app-search-bar>
+@if(selectedAuto){
+<div class="container">
+    <div class="row">
+        <div class="col-6">
+            <img [src]="'assets/' + selectedAuto.photo" class="card-img-top" alt="...">
+        </div>
+  <div class="col-6">
+    <h4>{{selectedAuto.brand}} {{selectedAuto.model}}</h4>
+    <p>{{selectedAuto.description}}</p>
+        </div>
+    </div>
+
+</div>
+}
