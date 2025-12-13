@@ -1,9 +1,38 @@
-.header{
-    padding: 20px;
-    background-color: green;
+.header {
+    background: black;
+    padding: 30px 20px;
+    border-bottom: 3px solid #cfa24a; 
+}
 
-}h1{
-    color: white;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.logo {
+    height: 110px;
+    width: auto;
+}
+
+.header h1 {
+    color: #ffffff;
+    font-family: 'Montserrat', 'Segoe UI', sans-serif;
+    font-size: 2.4rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin: 0;
+    text-transform: uppercase;
+}
+
+.header p {
+    width: 100%;
     text-align: center;
+    color: #cfa24a;
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    margin-top: 5px;
+    text-transform: uppercase;
 }

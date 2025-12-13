@@ -6,7 +6,7 @@ import { Auto } from './interfaces/auto';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, HeadBar, SearchBar],
+  imports: [ HeadBar, SearchBar],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
@@ -179,6 +179,46 @@ export class App {
       photo: "GIULIA.webp",
       availability  :11,
       description:"The Alfa Romeo Giulia is a premium sports sedan renowned for its elegant design, dynamic performance, and advanced technology. It is available with a range of engines, including a 280-horsepower turbocharged gasoline engine and 160- or 210-horsepower diesel options. The Giulia features a customizable 12.3-inch digital instrument cluster, an 8.8-inch touchscreen with navigation, and advanced driver assistance systems."
-    }
+    },{
+  id: 17,
+  brand: "Kia",
+  model: "Sportage",
+  price: 185,
+  power: 10,
+  photo: "SPORTAGE.webp",
+  availability: 6,
+  description: "The Kia Sportage is a compact SUV known for its bold design, spacious interior, and advanced safety technologies. The latest generation features a modern dashboard with a curved digital display, efficient hybrid powertrains, and a comfortable ride suitable for both city driving and long journeys."
+},
+{
+  id: 18,
+  brand: "Kia",
+  model: "Sorento",
+  price: 265,
+  power: 14,
+  photo: "SORENTO.webp",
+  availability: 5,
+  description: "The Kia Sorento is a midsize SUV offering a perfect balance between performance, comfort, and versatility. Available with hybrid and plug-in hybrid engines, it features a premium interior, advanced driver assistance systems, and optional 7-seat configurations, making it ideal for families."
+},
+{
+  id: 19,
+  brand: "Kia",
+  model: "EV6",
+  price: 310,
+  power: 17,
+  photo: "EV6.webp",
+  availability: 4,
+  description: "The Kia EV6 is a fully electric crossover with a futuristic design and impressive performance. Built on the E-GMP platform, it offers ultra-fast charging, long electric range, and a high-tech interior with dual panoramic screens, positioning it as a strong competitor in the premium EV segment."
+},
+{
+  id: 20,
+  brand: "Kia",
+  model: "Cerato",
+  price: 135,
+  power: 7,
+  photo: "CERATO.webp",
+  availability: 8,
+  description: "The Kia Cerato is a compact sedan that delivers reliability, efficiency, and comfort. It is well-suited for everyday use, offering a smooth driving experience, modern infotainment features, and a practical interior at an affordable price point."
+}
+
   ]
 }

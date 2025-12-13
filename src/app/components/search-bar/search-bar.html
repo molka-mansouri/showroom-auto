@@ -1,28 +1,51 @@
+<!-- ===== HEADER / SEARCH BAR ===== -->
 <div class="container-fluid header">
-    <div class="input-group input-group-lg">
-  <span class="input-group-text" >Brand</span>
-  <input (input)="selectAutoList(brand.value)" type="text" placeholder="e.g. Audi" 
-   class="form-control" aria-label="Sizing example input" 
-   aria-describedby="inputGroup-sizing-lg" #brand>
-  <button (click)="selectAutoList(brand.value)" class="btn btn-success">Search</button>
-</div>
+  <div class="input-group input-group-lg search-box">
+    <span class="input-group-text">Brand</span>
+    <input
+      (input)="selectAutoList(brand.value)"
+      type="text"
+      placeholder="e.g. Audi"
+      class="form-control"
+      #brand
+    />
+    <button
+      (click)="selectAutoList(brand.value)"
+      class="btn btn-search"
+    >
+      Search
+    </button>
+  </div>
 
-</div>
-<div class="container auto-container">
-  @for (auto of selectedAutos; track auto.id; let indice=$index) {
-     <div class="card" style="width: 18rem;">
- <img [src]="'assets/' + auto.photo" class="card-img-top" alt="...">
-  <div class="card-body">
-    <h5 class="card-title">{{indice+1}}- {{auto.brand}} - {{auto.model}}</h5>
-    <p class="card-text">Power : {{auto.power}}</p>
-    <p class="card-text">Price : {{ auto.price | currency:'TND' }}
-</p>
-    <p class="card-text">Only {{auto.availability}} units available</p>
-    <a href="#" class="btn btn-primary" (click)="ShowDetails(auto)">More details</a>    
+  <!-- ===== BOUTONS DE TRI ===== -->
+  <div class="sort-bar">
+    <button class="sort-btn" (click)="sortBy('price')">
+      💰 Price {{ sortDirection === 'asc' ? '↑' : '↓' }}
+    </button>
+    <button class="sort-btn" (click)="sortBy('power')">
+      ⚡ Power {{ sortDirection === 'asc' ? '↑' : '↓' }}
+    </button>
   </div>
 </div>
+
+<div class="container auto-container">
+  @for (auto of selectedAutos; track auto.id; let indice=$index) {
+    <div class="card auto-card">
+      <img [src]="'assets/' + auto.photo" class="card-img-top" alt="car">
+      <div class="card-body">
+        <h5 class="card-title">
+          {{ indice + 1 }}. {{ auto.brand }} - {{ auto.model }}
+        </h5>
+        <p class="card-text">⚡ Power: {{ auto.power }}</p>
+        <p class="card-text">💰 Price: {{ auto.price | currency:'TND' }}</p>
+        <p class="availability">Only {{ auto.availability }} units available</p>
+        <button class="btn btn-details" (click)="ShowDetails(auto)">
+          More details
+        </button>
+      </div>
+    </div>
   }
   @empty {
-    <p>No cars found!</p>
+    <p class="no-result">No cars found!</p>
   }
 </div>
